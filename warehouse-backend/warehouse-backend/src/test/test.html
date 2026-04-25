@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head><title>Login</title></head>
+<body>
+<input id="user" value="admin"><br>
+<input id="pass" type="password" value="123456"><br>
+<button onclick="login()">Login</button>
+<pre id="result"></pre>
+<script>
+    async function login() {
+        const res = await fetch('http://localhost:8080/api/auth/login', {
+            method: 'POST',
+            headers: {'Content-Type':'application/json'},
+            body: JSON.stringify({username: user.value, password: pass.value})
+        });
+        const text = await res.text();
+        result.innerText = res.ok ? 'Token: ' + text : 'Error: ' + text;
+    }
+</script>
+</body>
+</html>
